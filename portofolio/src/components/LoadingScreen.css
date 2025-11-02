@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 20%, #1a1a2e, #0f2027, #203a43, #2c5364);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 9999;
+  animation: gradientMove 8s infinite alternate ease-in-out;
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.loading-container {
+  text-align: center;
+  color: #fff;
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+}
+
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* 🔹 3D Rotating Logo */
+.logo-wrapper {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 1.5rem;
+}
+
+.rotating-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top: 4px solid #00f5d4;
+  border-radius: 50%;
+  animation: spin 2s linear infinite;
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.6);
+}
+
+.logo-main {
+  font-size: 3rem;
+  color: #00f5d4;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+/* 🔹 Title Animation */
+.loading-title {
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: 0.25rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  text-shadow: 0 0 15px #00f5d4;
+}
+
+.loading-title span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: fadeInUp 0.7s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🔹 Subtitle */
+.loading-subtitle {
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  color: #d1d5db;
+  letter-spacing: 0.15rem;
+  animation: fadeIn 1s ease-in 0.6s forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 🔹 Progress Bar */
+.progress-container {
+  width: 320px;
+  margin: 0 auto 1.5rem;
+  opacity: 0;
+  animation: fadeIn 1s ease-in 1.5s forwards;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00f5d4, #00bbf9, #9b5de5);
+  background-size: 300% 100%;
+  animation: gradientShift 2s infinite;
+  border-radius: 10px;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.progress-text {
+  font-size: 0.9rem;
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+/* 🔹 Dots */
+.loading-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #00f5d4;
+  border-radius: 50%;
+  animation: bounce 1.4s ease-in-out infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* 🔹 Tech Icons */
+.tech-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  animation: fadeInUp 1s ease-out 2s forwards;
+}
+
+.tech-icon {
+  width: 55px;
+  height: 55px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.tech-icon:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.5);
+}
+
+.tech-icon i {
+  color: #fff;
+  font-size: 1.6rem;
+}
+
+/* 🔹 Responsive */
+@media (max-width: 768px) {
+  .loading-title {
+    font-size: 2.3rem;
+  }
+
+  .progress-container {
+    width: 250px;
+  }
+
+  .logo-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+
+  .logo-main {
+    font-size: 2.4rem;
+  }
+
+  .tech-icon {
+    width: 45px;
+    height: 45px;
+  }
+}
